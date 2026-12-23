@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use this code, please cite it as below.
+title: "mesh-skeleton: connected skeleton graphs of 3D meshes"
+type: software
+authors:
+  - family-names: Esposito
+    given-names: Salvatore
+version: 2.0.0
+date-released: 2026-12-23
+license: Apache-2.0
+repository-code: https://github.com/iamsalvatore/mesh-skeleton
+abstract: >-
+  Extracts a connected skeleton graph from a triangle mesh, with or without holes, by filling it on
+  a voxel grid and thinning the solid without changing its topology.
+keywords:
+  - skeleton
+  - centerline
+  - medial axis
+  - triangle mesh
+  - topological thinning

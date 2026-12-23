@@ -1,0 +1,120 @@
+{
+  "resolution": 256,
+  "tree": {
+    "faces": 14000,
+    "seconds": 2.3,
+    "nodes": 3645,
+    "pieces": 1,
+    "endpoints": 76,
+    "junctions": 73,
+    "inside_rate": 1.0
+  },
+  "sphere": {
+    "axis_error_mean": 0.6810720542459416,
+    "axis_error_p95": 0.6933009974684442,
+    "coverage_gap": 0.6787742871390819,
+    "radius_error_mean": 0.024839179465108163,
+    "pieces": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "endpoints": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "junctions": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "capsule": {
+    "axis_error_mean": 0.28372100750612195,
+    "axis_error_p95": 0.5608723453086549,
+    "coverage_gap": 1.9813745317659333,
+    "radius_error_mean": 0.1488129104266025,
+    "pieces": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "endpoints": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "junctions": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "capsule with holes": {
+    "axis_error_mean": 0.28363659738283653,
+    "axis_error_p95": 0.5608999105572667,
+    "coverage_gap": 3.4475984177552514,
+    "radius_error_mean": 0.14881767102166973,
+    "pieces": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "endpoints": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "junctions": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "torus": {
+    "axis_error_mean": 0.5292586718563268,
+    "axis_error_p95": 1.1192233079875358,
+    "coverage_gap": 2.8591058451729334,
+    "radius_error_mean": 0.11043537542226153,
+    "pieces": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "endpoints": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "junctions": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

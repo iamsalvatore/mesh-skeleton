@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mesh-skeleton"
+dynamic = ["version"]
+description = "Connected skeleton graphs (centerlines) of 3D meshes, with or without holes"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Salvatore Esposito" }]
+keywords = [
+    "mesh",
+    "skeleton",
+    "centerline",
+    "medial axis",
+    "skeletonization",
+    "thinning",
+    "graph",
+    "voxel",
+    "medical imaging",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Typing :: Typed",
+]
+dependencies = [
+    "matplotlib>=3.7",
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "pillow>=9.4",
+    "scipy>=1.10",
+    "trimesh>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["black>=24"]
+
+[project.scripts]
+mesh-skeleton = "mesh_skeleton.cli:main"
+mesh-skeleton-verify = "mesh_skeleton.cli:verify"
+
+[project.urls]
+Repository = "https://github.com/iamsalvatore/mesh-skeleton"
+Issues = "https://github.com/iamsalvatore/mesh-skeleton/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "mesh_skeleton.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mesh_skeleton = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
