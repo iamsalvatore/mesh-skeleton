@@ -1,9 +1,20 @@
 # Changelog
 
-## Unreleased
+## 2.1.1 (23 December 2026)
+
+This version corrects two errors in 2.0.0 and 2.1.0. Please extract your skeletons again if you used
+
+- `--closing_iterations` with any value above 0,
+- `--keep_loops` or `--no_simplify`,
+- any settings at a high resolution. The example tree has the same skeleton as before at a resolution of
+  256, but 86 endpoints at 512, where 2.1.0 found 81.
+
+Changes:
 
 - Correct the thinning after `--closing_iterations`, which gave wrong skeletons or stopped with an error.
-- Correct `--keep_loops`, which could return loops that do not go around a hole.
+- Remove loops that do not go around a hole. At a resolution of 512 with `--keep_loops`, the example tree
+  had 68 loops, although its solid has only one hole.
+- Add tests for both errors.
 
 ## 2.1.0 (23 December 2026)
 

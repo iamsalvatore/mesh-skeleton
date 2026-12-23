@@ -193,7 +193,7 @@ If you use this code, or build on it, please cite this repository:
   author  = {Esposito, Salvatore},
   title   = {mesh-skeleton: connected skeleton graphs of 3D meshes},
   year    = {2026},
-  version = {2.1.0},
+  version = {2.1.1},
   url     = {https://github.com/iamsalvatore/mesh-skeleton}
 }
 ```
