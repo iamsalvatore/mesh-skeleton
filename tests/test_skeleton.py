@@ -126,6 +126,13 @@ def test_path_joins_the_nodes_nearest_to_two_points():
     assert path[0][1] > 0.7 and path[-1][2] > 1.2
 
 
+def test_closing_does_not_change_a_shape_without_gaps():
+    mesh = capsule()
+    expected = extract(mesh)
+    skeleton = extract(mesh, closing_iterations=1)
+    np.testing.assert_allclose(skeleton.points, expected.points)
+
+
 def test_cleaning_can_be_switched_off():
     assert len(extract(capsule(), simplify=False).points)
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Correct the thinning after `--closing_iterations`, which gave wrong skeletons or stopped with an error.
+
 ## 2.1.0 (23 December 2026)
 
 - Extract thin shapes about four times faster at a resolution of 512, with the same result.

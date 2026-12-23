@@ -31,6 +31,16 @@ def test_topology_of_a_random_solid_is_kept(seed):
     assert euler_number(curves, 3) == euler_number(solid, 3)
 
 
+def test_memory_layout_does_not_matter():
+    noise = np.random.default_rng(0).normal(size=(20, 24, 28))
+    solid = np.pad(gaussian_filter(noise, 1.5) > 0.02, 1)
+    depth = distance_transform_edt(solid)
+    expected = thin(solid, depth)
+    cut_out = np.pad(solid, 2)[2:-2, 2:-2, 2:-2]
+    for same_solid in (np.asfortranarray(solid), cut_out):
+        np.testing.assert_array_equal(thin(same_solid, depth), expected)
+
+
 @pytest.mark.parametrize("width", range(1, 7))
 def test_no_arm_is_lost(width):
     solid = np.zeros((60, 60, 60), dtype=bool)

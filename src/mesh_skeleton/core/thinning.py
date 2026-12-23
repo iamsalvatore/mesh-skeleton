@@ -35,6 +35,7 @@ def thin(solid: np.ndarray, depth: np.ndarray, observer: LayerObserver | None = 
     ``depth`` is the distance of every voxel from the outside, in voxels. ``observer`` is called with
     the remaining voxels after every layer. Returns the indices ``(N, 3)`` of the voxels that are left.
     """
+    solid = np.ascontiguousarray(solid)  # neighbours are found by their position in memory
     present = solid.ravel().copy()
     steps = NEIGHBOURS @ (np.array(solid.strides) // solid.itemsize)
     voxels = np.flatnonzero(present)

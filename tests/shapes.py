@@ -55,6 +55,14 @@ def with_holes(mesh: trimesh.Trimesh, every: int) -> trimesh.Trimesh:
     return mesh
 
 
-def extract(mesh: trimesh.Trimesh, resolution: int = 64, *, clip_base=0.0, up=None, **cleaning):
-    voxels = VoxelConfig(resolution, 0, clip_base, up)
+def extract(
+    mesh: trimesh.Trimesh,
+    resolution: int = 64,
+    *,
+    closing_iterations=0,
+    clip_base=0.0,
+    up=None,
+    **cleaning,
+):
+    voxels = VoxelConfig(resolution, closing_iterations, clip_base, up)
     return SkeletonPipeline(PipelineConfig(voxels, CleaningConfig(**cleaning))).extract(mesh)
