@@ -44,6 +44,7 @@ def thin(solid: np.ndarray, depth: np.ndarray, observer: LayerObserver | None = 
     order = np.argsort(layer, kind="stable")
     voxels, parity, layer = voxels[order], parity[order], layer[order]
 
+    known = np.zeros(2 ** len(NEIGHBOURS), dtype=np.uint8)
     exposed, exposed_parity = voxels[:0], parity[:0]
     for new in np.split(np.arange(len(voxels)), np.flatnonzero(np.diff(layer)) + 1):
         exposed = np.concatenate([exposed, voxels[new]])
@@ -52,7 +53,7 @@ def thin(solid: np.ndarray, depth: np.ndarray, observer: LayerObserver | None = 
         while removed:
             for value in range(8):
                 group = exposed[exposed_parity == value]
-                group = group[_is_removable(_bits(present[group[:, None] + steps]))]
+                group = group[_look_up(known, _bits(present[group[:, None] + steps]))]
                 present[group] = False
             left = present[exposed]
             removed = not left.all()
@@ -62,15 +63,25 @@ def thin(solid: np.ndarray, depth: np.ndarray, observer: LayerObserver | None = 
     return np.stack(np.unravel_index(np.sort(exposed), solid.shape), axis=1)
 
 
-def _is_removable(neighbours: np.ndarray) -> np.ndarray:
+def _look_up(known: np.ndarray, neighbours: np.ndarray) -> np.ndarray:
+    """``_is_removable``, computed once per arrangement of neighbours.
+
+    ``known`` holds 0 for an arrangement not met before, 1 if the voxel must stay and 2 if not.
+    """
+    new = np.unique(neighbours[known[neighbours] == 0])
+    if len(new):
+        known[new] = 1 + _is_removable(new)
+    return known[neighbours] == 2
+
+
+def _is_removable(solid: np.ndarray) -> np.ndarray:
     """Whether voxels with these solid neighbours can go without changing the topology."""
-    solid, inverse = np.unique(neighbours, return_inverse=True)
     several = (solid & (solid - np.uint32(1))) != 0  # at least two, so the voxel is not a tip
     one_piece = _flood(_lowest(solid), solid, _TOUCHING) == solid
     empty = ~solid & _FACES_AND_EDGES
     open_faces = empty & _FACES
     one_outside = _flood(_lowest(open_faces), empty, _SHARING_FACE) & _FACES == open_faces
-    return (several & one_piece & (open_faces != 0) & one_outside)[inverse]
+    return several & one_piece & (open_faces != 0) & one_outside
 
 
 def _lowest(bits: np.ndarray) -> np.ndarray:

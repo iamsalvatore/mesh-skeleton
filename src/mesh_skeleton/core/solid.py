@@ -10,13 +10,13 @@ import trimesh
 from scipy.ndimage import (
     binary_closing,
     binary_fill_holes,
-    distance_transform_edt,
     generate_binary_structure,
 )
 from scipy.spatial import cKDTree
 
 from ..config import VoxelConfig
 from .crossings import LineCrossings
+from .depth import depth_of
 from .grid import VoxelGrid
 
 
@@ -31,7 +31,7 @@ class Solid:
     @cached_property
     def depth(self) -> np.ndarray:
         """Distance of every voxel to the nearest empty voxel, in voxels."""
-        return distance_transform_edt(self.inside).astype(np.float32)
+        return depth_of(self.inside)
 
     @cached_property
     def _surface_tree(self) -> cKDTree:
