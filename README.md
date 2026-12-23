@@ -10,6 +10,16 @@ curves remain, and return them as a connected graph. The graph gives you the end
 branches and distances along the shape. The method needs no training and no GPU, and it accepts meshes
 with holes.
 
+## When to use it
+
+Use it to measure or follow a branching shape: the length and thickness of vessels, airways, roots or
+branches, the points where they split, or a path through them. It suits researchers who have such
+shapes as triangle meshes, for example from a medical scan or a 3D scanner.
+
+If you need the whole medial axis, which also contains sheets in the middle of flat parts, use
+[neural-medial-axis](https://github.com/iamsalvatore/neural-medial-axis). It trains a network for each
+mesh, which takes minutes on a GPU, whereas this package takes seconds on a processor.
+
 ## How it works
 
 ![A grid line is followed through a cut of the tree, first with a closed surface and then with a hole](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/grid_lines.gif)
