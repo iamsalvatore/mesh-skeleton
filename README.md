@@ -1,5 +1,7 @@
 # Skeleton graphs of 3D meshes
 
+[![Tests](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml/badge.svg)](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml)
+
 ![A tree mesh, its voxel solid, the solid being thinned, and the resulting skeleton graph](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/extraction.gif)
 
 The skeleton of a solid is a set of curves that run through the middle of its parts, such as the centre
@@ -41,8 +43,6 @@ Python 3.9 or newer is required.
 ```bash
 pip install git+https://github.com/iamsalvatore/mesh-skeleton.git
 ```
-
-To work on the code, clone the repository and run `pip install -e ".[dev]"`.
 
 ## Usage
 
@@ -108,8 +108,8 @@ with_loops = SkeletonPipeline(keep_loops).build_skeleton(solid, voxels)
 ![Input mesh, skeleton coloured by radius, and skeleton graph of the tree](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/overview.png)
 
 The skeleton of the tree is one connected piece with 76 endpoints and lies entirely inside the mesh. On
-four processor cores the extraction takes 2.3 seconds and 0.6 GB of memory. At a resolution of 512 it
-takes 14 seconds and 4 GB.
+four processor cores the extraction takes 1.2 seconds and 0.3 GB of memory. At a resolution of 512 it
+takes 4 seconds and 1 GB.
 
 ![Extracted nodes on a sphere, a capsule, a capsule with holes and a torus](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/known_shapes.png)
 
@@ -148,6 +148,20 @@ src/mesh_skeleton/
 ├── evaluation/       known shapes, accuracy measurements
 └── visualization/    figures, animations and preview
 ```
+
+## Tests and contributions
+
+The unit tests compare the results with shapes whose skeleton is known. To run them, clone the repository and
+enter:
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+Please [open an issue](https://github.com/iamsalvatore/mesh-skeleton/issues) for questions and problems.
+[CONTRIBUTING.md](https://github.com/iamsalvatore/mesh-skeleton/blob/main/CONTRIBUTING.md) explains how to change the code, and [CHANGELOG.md](https://github.com/iamsalvatore/mesh-skeleton/blob/main/CHANGELOG.md)
+lists the changes in each version.
 
 ## Changes in version 2
 
