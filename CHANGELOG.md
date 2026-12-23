@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 (23 December 2026)
 
 - Extract thin shapes about four times faster at a resolution of 512, with the same result.
+- Explain in the README when to use this package.
 - Add the unit tests, run them on GitHub for Linux and Windows, and add a contributing guide.
 
 ## 2.0.0 (23 December 2026)
