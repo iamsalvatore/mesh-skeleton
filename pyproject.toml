@@ -43,7 +43,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["black>=24"]
+test = ["pytest>=8", "scikit-image>=0.22"]
+dev = ["mesh-skeleton[test]", "black>=24"]
 
 [project.scripts]
 mesh-skeleton = "mesh_skeleton.cli:main"
@@ -52,6 +53,7 @@ mesh-skeleton-verify = "mesh_skeleton.cli:verify"
 [project.urls]
 Repository = "https://github.com/iamsalvatore/mesh-skeleton"
 Issues = "https://github.com/iamsalvatore/mesh-skeleton/issues"
+Changelog = "https://github.com/iamsalvatore/mesh-skeleton/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
 version = { attr = "mesh_skeleton.__version__" }
@@ -61,6 +63,9 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 mesh_skeleton = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.black]
 line-length = 100
