@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Correct the thinning after `--closing_iterations`, which gave wrong skeletons or stopped with an error.
+- Correct `--keep_loops`, which could return loops that do not go around a hole.
 
 ## 2.1.0 (23 December 2026)
 

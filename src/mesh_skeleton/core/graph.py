@@ -6,6 +6,7 @@ import networkx as nx
 import numpy as np
 from scipy.spatial import cKDTree
 
+from .loops import without_false_loops
 from .skeleton import Skeleton
 from .solid import Solid
 
@@ -28,16 +29,23 @@ class SkeletonGraph:
     def _connect_neighbours(self, voxels: np.ndarray) -> None:
         """Join touching voxels, without the longest edge of every triangle.
 
-        Three voxels that all touch each other would otherwise look like a junction.
+        Three voxels that all touch each other would otherwise look like a junction. Edges around a
+        filled patch of voxels can remain, and we drop those that close a loop without a hole.
         """
         pairs = cKDTree(voxels).query_pairs(1.8, output_type="ndarray")
         squared = ((voxels[pairs[:, 0]] - voxels[pairs[:, 1]]) ** 2).sum(axis=1)
         rank = {(int(a), int(b)): (int(d), int(a), int(b)) for (a, b), d in zip(pairs, squared)}
         touching = nx.Graph(rank.keys())
-        for (a, b), own in rank.items():
+        kept, dropped = [], []
+        for (a, b), own in sorted(rank.items(), key=lambda item: item[1]):
             shared = nx.common_neighbors(touching, a, b)
-            if not any(max(rank[_ordered(a, c)], rank[_ordered(b, c)]) < own for c in shared):
-                self.add_edge(a, b)
+            is_longest = any(
+                max(rank[_ordered(a, c)], rank[_ordered(b, c)]) < own for c in shared
+            )
+            (dropped if is_longest else kept).append((a, b))
+        real = set(without_false_loops(kept, dropped))
+        for a, b in filter(real.__contains__, rank):
+            self.add_edge(a, b)
 
     def add_edge(self, a: int, b: int) -> None:
         self.graph.add_edge(a, b, weight=float(np.linalg.norm(self.points[a] - self.points[b])))
