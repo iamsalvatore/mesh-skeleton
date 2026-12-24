@@ -1,6 +1,7 @@
 # Skeleton graphs of 3D meshes
 
 [![Tests](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml/badge.svg)](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584369.svg)](https://doi.org/10.5281/zenodo.25584369)
 
 ![A tree mesh, its voxel solid, the solid being thinned, and the resulting skeleton graph](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/extraction.gif)
 
@@ -190,11 +191,12 @@ If you use this code, or build on it, please cite this repository:
 
 ```bibtex
 @software{esposito2026meshskeleton,
-  author  = {Esposito, Salvatore},
-  title   = {mesh-skeleton: connected skeleton graphs of 3D meshes},
-  year    = {2026},
-  version = {2.1.1},
-  url     = {https://github.com/iamsalvatore/mesh-skeleton}
+  author    = {Esposito, Salvatore},
+  title     = {mesh-skeleton: connected skeleton graphs of 3D meshes},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25584369},
+  url       = {https://github.com/iamsalvatore/mesh-skeleton}
 }
 ```
 
