@@ -192,7 +192,7 @@ If you use this code, or build on it, please cite this repository:
 ```bibtex
 @software{esposito2026meshskeleton,
   author    = {Esposito, Salvatore},
-  title     = {mesh-skeleton: connected skeleton graphs of 3D meshes},
+  title     = {Extracting Connected Curve Skeletons by Voxel Thinning},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25584369},

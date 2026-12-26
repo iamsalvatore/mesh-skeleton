@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this code, please cite it as below.
-title: "mesh-skeleton: connected skeleton graphs of 3D meshes"
+title: Extracting Connected Curve Skeletons by Voxel Thinning
 type: software
 authors:
   - family-names: Esposito
