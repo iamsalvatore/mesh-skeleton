@@ -1,12 +1,12 @@
-# Skeleton graphs of 3D meshes
+# Extracting Connected Curve Skeletons by Voxel Thinning
 
 [![Tests](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml/badge.svg)](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584369.svg)](https://doi.org/10.5281/zenodo.25584369)
 
 ![A tree mesh, its voxel solid, the solid being thinned, and the resulting skeleton graph](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/extraction.gif)
 
-The skeleton of a solid is a set of curves that run through the middle of its parts, such as the centre
-line of a branch or a blood vessel. We fill a triangle mesh with voxels, thin this solid until only
+The curve skeleton of a solid is a set of curves that run through the middle of its parts, such as the
+centre line of a branch or a blood vessel. We fill a triangle mesh with voxels, thin this solid until only
 curves remain, and return them as a connected graph. The graph gives you the endpoints, junctions,
 branches and distances along the shape. The method needs no training and no GPU, and it accepts meshes
 with holes.

@@ -11,10 +11,10 @@ license: Apache-2.0
 doi: 10.5281/zenodo.25584369
 repository-code: https://github.com/iamsalvatore/mesh-skeleton
 abstract: >-
-  Extracts a connected skeleton graph from a triangle mesh, with or without holes, by filling it on
+  Extracts a connected curve skeleton from a triangle mesh, with or without holes, by filling it on
   a voxel grid and thinning the solid without changing its topology.
 keywords:
-  - skeleton
+  - curve skeleton
   - centerline
   - medial axis
   - triangle mesh

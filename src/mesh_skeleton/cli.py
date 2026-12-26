@@ -14,7 +14,7 @@ from .pipeline import SkeletonPipeline
 
 def main() -> None:
     """Extract the skeleton of a mesh and write it next to its graph."""
-    parser = _parser("Extract a connected skeleton graph from a triangle mesh.")
+    parser = _parser("Extract a connected curve skeleton from a triangle mesh.")
     parser.add_argument(
         "-o", "--output", type=Path, default=Path("skeleton.ply"), help="PLY file to write"
     )

@@ -1,4 +1,4 @@
-"""Connected skeleton graphs of triangle meshes.
+"""Extracts connected curve skeletons from triangle meshes by voxel thinning.
 
 skeleton = SkeletonPipeline().extract(mesh)
 skeleton.save("skeleton.ply")

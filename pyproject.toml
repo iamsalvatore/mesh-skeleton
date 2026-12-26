@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mesh-skeleton"
 dynamic = ["version"]
-description = "Connected skeleton graphs (centerlines) of 3D meshes, with or without holes"
+description = "Extracts connected curve skeletons (centerlines) from triangle meshes, with or without holes, by voxel thinning"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
