@@ -1,9 +1,9 @@
-# Extracting Connected Curve Skeletons by Voxel Thinning
+# Curve Skeletons by Voxel Thinning
 
-[![Tests](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml/badge.svg)](https://github.com/iamsalvatore/mesh-skeleton/actions/workflows/tests.yml)
+[![Tests](https://github.com/iamsalvatore/curve-skeleton-thinning/actions/workflows/tests.yml/badge.svg)](https://github.com/iamsalvatore/curve-skeleton-thinning/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584369.svg)](https://doi.org/10.5281/zenodo.25584369)
 
-![A tree mesh, its voxel solid, the solid being thinned, and the resulting skeleton graph](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/extraction.gif)
+![A tree mesh, its voxel solid, the solid being thinned, and the resulting skeleton graph](https://raw.githubusercontent.com/iamsalvatore/curve-skeleton-thinning/main/docs/images/extraction.gif)
 
 The curve skeleton of a solid is a set of curves that run through the middle of its parts, such as the
 centre line of a branch or a blood vessel. We fill a triangle mesh with voxels, thin this solid until only
@@ -18,12 +18,12 @@ branches, the points where they split, or a path through them. It suits research
 shapes as triangle meshes, for example from a medical scan or a 3D scanner.
 
 If you need the whole medial axis, which also contains sheets in the middle of flat parts, use
-[neural-medial-axis](https://github.com/iamsalvatore/neural-medial-axis). It trains a network for each
+[neural-medial-axis](https://github.com/iamsalvatore/medial-axis-tracing). It trains a network for each
 mesh, which takes minutes on a GPU, whereas this package takes seconds on a processor.
 
 ## How it works
 
-![A grid line is followed through a cut of the tree, first with a closed surface and then with a hole](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/grid_lines.gif)
+![A grid line is followed through a cut of the tree, first with a closed surface and then with a hole](https://raw.githubusercontent.com/iamsalvatore/curve-skeleton-thinning/main/docs/images/grid_lines.gif)
 
 *One grid line through a cut of the tree. The count below it shows whether the line is inside the mesh.*
 
@@ -116,13 +116,13 @@ with_loops = SkeletonPipeline(keep_loops).build_skeleton(solid, voxels)
 
 ## Results
 
-![Input mesh, skeleton coloured by radius, and skeleton graph of the tree](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/overview.png)
+![Input mesh, skeleton coloured by radius, and skeleton graph of the tree](https://raw.githubusercontent.com/iamsalvatore/curve-skeleton-thinning/main/docs/images/overview.png)
 
 The skeleton of the tree is one connected piece with 76 endpoints and lies entirely inside the mesh. On
 four processor cores the extraction takes 1.2 seconds and 0.3 GB of memory. At a resolution of 512 it
 takes 4 seconds and 1 GB.
 
-![Extracted nodes on a sphere, a capsule, a capsule with holes and a torus](https://raw.githubusercontent.com/iamsalvatore/mesh-skeleton/main/docs/images/known_shapes.png)
+![Extracted nodes on a sphere, a capsule, a capsule with holes and a torus](https://raw.githubusercontent.com/iamsalvatore/curve-skeleton-thinning/main/docs/images/known_shapes.png)
 
 For four shapes with a known skeleton, we measure how far the extracted nodes lie from it, in five random
 orientations each. All values are percentages of the radius of the shape.
@@ -136,7 +136,7 @@ orientations each. All values are percentages of the radius of the shape.
 
 The coverage gap is the largest distance from the known skeleton to the nearest node. The capsule with
 holes lacks 2% of its faces. The torus is extracted with `--keep_loops`. `mesh-skeleton-verify
-examples/tree.ply` repeats all measurements, and [`docs/metrics.json`](https://github.com/iamsalvatore/mesh-skeleton/blob/main/docs/metrics.json) holds the
+examples/tree.ply` repeats all measurements, and [`docs/metrics.json`](https://github.com/iamsalvatore/curve-skeleton-thinning/blob/main/docs/metrics.json) holds the
 full results.
 
 ## Limitations
@@ -144,7 +144,7 @@ full results.
 The solid can lose voxels next to a hole that is about as wide as the part around it. Parts thinner than
 one voxel can break up, which a higher resolution avoids. A flat part such as a slab has a sheet in its
 middle, which curves can only approximate. For the full medial axis, including sheets, see
-[neural-medial-axis](https://github.com/iamsalvatore/neural-medial-axis).
+[neural-medial-axis](https://github.com/iamsalvatore/medial-axis-tracing).
 
 ## Code structure
 
@@ -170,8 +170,8 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Please [open an issue](https://github.com/iamsalvatore/mesh-skeleton/issues) for questions and problems.
-[CONTRIBUTING.md](https://github.com/iamsalvatore/mesh-skeleton/blob/main/CONTRIBUTING.md) explains how to change the code, and [CHANGELOG.md](https://github.com/iamsalvatore/mesh-skeleton/blob/main/CHANGELOG.md)
+Please [open an issue](https://github.com/iamsalvatore/curve-skeleton-thinning/issues) for questions and problems.
+[CONTRIBUTING.md](https://github.com/iamsalvatore/curve-skeleton-thinning/blob/main/CONTRIBUTING.md) explains how to change the code, and [CHANGELOG.md](https://github.com/iamsalvatore/curve-skeleton-thinning/blob/main/CHANGELOG.md)
 lists the changes in each version.
 
 ## Changes in version 2
@@ -192,19 +192,19 @@ If you use this code, or build on it, please cite this repository:
 ```bibtex
 @software{esposito2026meshskeleton,
   author    = {Esposito, Salvatore},
-  title     = {Extracting Connected Curve Skeletons by Voxel Thinning},
+  title     = {Curve Skeletons by Voxel Thinning},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25584369},
-  url       = {https://github.com/iamsalvatore/mesh-skeleton}
+  url       = {https://github.com/iamsalvatore/curve-skeleton-thinning}
 }
 ```
 
 ## License
 
-The code is released under the [Apache License 2.0](https://github.com/iamsalvatore/mesh-skeleton/blob/main/LICENSE). If you redistribute it, changed or
-unchanged, keep the copyright notices and the [NOTICE](https://github.com/iamsalvatore/mesh-skeleton/blob/main/NOTICE) file, which names this repository as
+The code is released under the [Apache License 2.0](https://github.com/iamsalvatore/curve-skeleton-thinning/blob/main/LICENSE). If you redistribute it, changed or
+unchanged, keep the copyright notices and the [NOTICE](https://github.com/iamsalvatore/curve-skeleton-thinning/blob/main/NOTICE) file, which names this repository as
 the original source. Version 1 was released under the MIT License.
 
 We generated the example tree with
-[`make_tree.py`](https://github.com/iamsalvatore/neural-medial-axis/blob/main/data/make_tree.py).
+[`make_tree.py`](https://github.com/iamsalvatore/medial-axis-tracing/blob/main/data/make_tree.py).

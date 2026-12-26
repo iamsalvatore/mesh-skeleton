@@ -51,9 +51,9 @@ mesh-skeleton = "mesh_skeleton.cli:main"
 mesh-skeleton-verify = "mesh_skeleton.cli:verify"
 
 [project.urls]
-Repository = "https://github.com/iamsalvatore/mesh-skeleton"
-Issues = "https://github.com/iamsalvatore/mesh-skeleton/issues"
-Changelog = "https://github.com/iamsalvatore/mesh-skeleton/blob/main/CHANGELOG.md"
+Repository = "https://github.com/iamsalvatore/curve-skeleton-thinning"
+Issues = "https://github.com/iamsalvatore/curve-skeleton-thinning/issues"
+Changelog = "https://github.com/iamsalvatore/curve-skeleton-thinning/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
 version = { attr = "mesh_skeleton.__version__" }

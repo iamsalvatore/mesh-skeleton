@@ -2,7 +2,7 @@
 
 ## Questions and problems
 
-Please [open an issue](https://github.com/iamsalvatore/mesh-skeleton/issues) to ask a question, report a
+Please [open an issue](https://github.com/iamsalvatore/curve-skeleton-thinning/issues) to ask a question, report a
 problem or suggest a change. For a problem, include
 
 - the command or code you ran and the full error message,
@@ -14,8 +14,8 @@ problem or suggest a change. For a problem, include
 Python 3.9 or newer is required.
 
 ```bash
-git clone https://github.com/iamsalvatore/mesh-skeleton.git
-cd mesh-skeleton
+git clone https://github.com/iamsalvatore/curve-skeleton-thinning.git
+cd curve-skeleton-thinning
 pip install -e ".[dev]"
 pytest
 ```
